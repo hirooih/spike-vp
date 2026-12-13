@@ -31,7 +31,7 @@ cpu::cpu(const sc_core::sc_module_name& nm,
 
     spike_core = new processor_t(&isa, cfg, this, id, false,
                                  log_file.get(), sout_);
-    spike_core->set_state_pc(reset_vec);
+    spike_core->get_state()->pc = reset_vec;
     spike_core->set_enable_simple_pc_trace(enable_simple_pc_trace);
     spike_core->set_simple_pc_mod(simple_pc_mod);
 
@@ -284,7 +284,7 @@ void cpu::proc_reset(unsigned id) {
      * we don't have the pointer.
      */
     if (spike_core) {
-        spike_core->set_state_pc(SPIKEVP_RESETVEC);
+        spike_core->get_state()->pc = SPIKEVP_RESETVEC;
     }
 }
 

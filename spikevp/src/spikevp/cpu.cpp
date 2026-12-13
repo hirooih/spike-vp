@@ -295,7 +295,8 @@ const cfg_t &cpu::get_cfg() const {
 const std::map<size_t, processor_t*>& cpu::get_harts() const {
     // hope that we don't use this method.
     assert(0);
-    return {};
+    static const std::map<size_t, processor_t*> empty_map;
+    return empty_map;
 }
 
 const char* cpu::get_symbol(uint64_t paddr) {

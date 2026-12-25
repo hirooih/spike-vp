@@ -141,7 +141,7 @@ int system::run() {
 
 void system::end_of_elaboration() {
     std::stringstream ss;
-    vcml::log_debug("%s", ss.str().c_str());
+    log_debug("%s", ss.str().c_str());
 }
 
 } // namespace spikevp

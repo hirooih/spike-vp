@@ -31,7 +31,7 @@ else ifeq ($(OS),Darwin)
 LDFLAGS += -L $(SYSTEMC_HOME)/lib -L /opt/homebrew/lib
 endif
 
-LIBS += -lriscv -lvcmld -lmwrd -lsystemc
+LIBS += -lriscv -lvcml-main -lvcmld -lmwrd -lsystemc
 LIBS += -lpthread -lelf
 ifeq ($(OS),Darwin)
 LIBS += -lslirp

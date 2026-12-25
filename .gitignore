@@ -1,0 +1,5 @@
+install-systemc-2.3.3
+install-vcml
+install-riscv-isa-sim
+*.o
+spike-vp

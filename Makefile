@@ -1,21 +1,40 @@
+# set $(SPIKE_HOME), $(VCML_HOME), $(SYSTEMC_HOME), and $(config)
 -include .config.mk
+
+spike-vp-args += -f $(config)
 
 all: spike-vp
 
+VPATH = ./spikevp/src:./spikevp/src/spikevp
+
 CXX ?= g++
 
-CXXFLAGS ?= -g -std=c++17 
+INCLUDE = -Ispikevp/include -I$(SPIKE_HOME)/include -I$(VCML_HOME)/include -I$(SYSTEMC_HOME)/include
 
-INCLUDE ?= -I./spikevp/include -I$(SYSTEMC_HOME)/include -I$(VCML_HOME)/include -I$(SPIKE_HOME)/include
+CXXFLAGS ?= -g
+CXXFLAGS += -std=c++17 $(INCLUDE) -Wno-ignored-attributes
+CXXFLAGS += -Wall -Wno-overloaded-virtual
+# CXXFLAGS += -Wextra -Wno-unused-parameter
 
-SRC_FILES = ./spikevp/src/main.cpp ./spikevp/src/spikevp/system.cpp ./spikevp/src/spikevp/cpu.cpp
+SPIKEVP_INCS = $(addprefix spikevp/include/spikevp/,config.h cpu.h system.h)
+OBJS = main.o system.o cpu.o
 
-ARCHIVES = $(VCML_HOME)/lib/libvcmld.a $(VCML_HOME)/lib/libmwrd.a $(SYSTEMC_HOME)/lib-linux64/libsystemc.a $(SPIKE_HOME)/lib/libriscv.a $(SPIKE_HOME)/lib/libsoftfloat.a $(SPIKE_HOME)/lib/libdisasm.a 
+LDFLAGS += -L $(SPIKE_HOME)/lib -L $(VCML_HOME)/lib -L $(SYSTEMC_HOME)/lib-linux64
+LIBS += -lriscv -lvcmld -lmwrd -lsystemc
+LIBS += -lpthread -lelf
+# LIBS += -lstdc++fs -ldl -lrt
 
-LIBS ?= -lpthread -lelf -lstdc++fs -ldl -lrt 
+$(OBJS): $(SPIKEVP_INCS)
 
-spike-vp: $(SRC_FILES)
-	$(CXX) $(CXXFLAGS) $(INCLUDE) $(SRC_FILES) $(ARCHIVES) $(LIBS) -o ./spike-vp
+spike-vp: $(OBJS)
+	$(CXX) $(CXXFLAGS) $^ $(LDFLAGS) $(LIBS) -o $@
+
+export LD_LIBRARY_PATH=$(SPIKE_HOME)/lib:$(VCML_HOME)/lib:$(SYSTEMC_HOME)/lib-linux64
+
+run: spike-vp
+	./spike-vp $(spike-vp-args)
 
 clean:
-	rm -f ./spike-vp
+	rm -f spike-vp $(OBJS)
+
+.PHONY: all run clean

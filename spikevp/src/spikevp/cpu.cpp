@@ -117,7 +117,9 @@ void cpu::set_core_id(vcml::u64 id) {
 }
 
 vcml::u64 cpu::cycle_count() const {
-    vcml::u64 ret = spike_core->get_num_cycles();
+    // vcml::u64 ret = spike_core->get_num_cycles();
+    // TODO: not updated on every instruction in the fast mode
+    vcml::u64 ret = spike_core->get_state()->minstret->read();
 
     // TODO : try to workaround to get out of the infinite loop
     // in arch/riscv/lib/delay.c/_delay    

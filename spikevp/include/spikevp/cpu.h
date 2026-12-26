@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "riscv/processor.h"
+#include "riscv/mmu.h"
 #include "riscv/log_file.h"
 #include "riscv/isa_parser.h"
 #include "riscv/cfg.h"

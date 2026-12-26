@@ -48,8 +48,8 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     if (ic) ic->set_log(enable_icache_log);
     if (dc) dc->set_log(enable_dcache_log);
 
-    if (ic) spike_core->register_memtracer(ic);
-    if (dc) spike_core->register_memtracer(dc);
+    if (ic) spike_core->get_mmu()->register_memtracer(ic);
+    if (dc) spike_core->get_mmu()->register_memtracer(dc);
 
     spike_core->set_cache_blocksz(cache_blocksz);
     spike_core->set_max_cycles(max_cycles);

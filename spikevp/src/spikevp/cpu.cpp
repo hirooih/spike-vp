@@ -17,8 +17,6 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     enable_data_dmi("enable_data_dmi", allow_dmi),
     icache_config("icache_config", ""),
     dcache_config("dcache_config", ""),
-    enable_simple_pc_trace("enable_simple_pc_trace", false),
-    simple_pc_mod("simple_pc_mod", 1),
     enable_log_commits("enable_log_commits", false),
     enable_icache_log("enable_icache_log", false),
     enable_dcache_log("enable_dcache_log", false),
@@ -33,8 +31,6 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     spike_core = new processor_t(&isa, cfg, this, id, false,
                                  log_file.get(), sout_);
     spike_core->get_state()->pc = reset_vec;
-    spike_core->set_enable_simple_pc_trace(enable_simple_pc_trace);
-    spike_core->set_simple_pc_mod(simple_pc_mod);
 
     // note : fdgk workaround
     icache_sim_t *ic = NULL;

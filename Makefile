@@ -14,7 +14,7 @@ CXX ?= g++
 INCLUDE = -Ispikevp/include -I$(SPIKE_HOME)/include -I$(VCML_HOME)/include -I$(SYSTEMC_HOME)/include
 
 CXXFLAGS ?= -g
-CXXFLAGS += -std=c++17 $(INCLUDE) -Wno-ignored-attributes
+CXXFLAGS += -std=c++17 $(INCLUDE) -Wno-c++20-extensions
 CXXFLAGS += -Wall -Wno-overloaded-virtual
 # CXXFLAGS += -Wextra -Wno-unused-parameter
 ifeq ($(OS),Darwin)

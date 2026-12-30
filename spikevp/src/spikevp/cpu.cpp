@@ -8,7 +8,6 @@ cpu::cpu(const sc_core::sc_module_name& nm,
          const cfg_t *cfg):
     vcml::processor(nm, "riscv"),
     spike_core(NULL),
-    isa(cfg->isa(), cfg->priv()),
     cfg(cfg),
     log_file(nullptr),
     sout_(nullptr),
@@ -28,7 +27,7 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     // std::ostream sout_(nullptr);
     sout_.rdbuf(std::cerr.rdbuf()); // debug output goes to stderr by default
 
-    spike_core = new processor_t(&isa, cfg, this, id, false,
+    spike_core = new processor_t(cfg->isa, cfg->priv, cfg, this, id, false,
                                  log_file.get(), sout_);
     spike_core->get_state()->pc = reset_vec;
 

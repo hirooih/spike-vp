@@ -28,18 +28,9 @@ system::system(const sc_core::sc_module_name& nm):
      * TODO : need to be configurable in the future
      */
     cfg_arg_t<size_t> nprocs(1);
-    cfg_t cfg(/*default_initrd_bounds=*/std::make_pair((reg_t)0, (reg_t)0),
-              /*default_bootargs=*/nullptr,
-              /*default_isa=*/"RV64IMAFDC_zicntr_zihpm",
-              /*default_priv=*/"MSU",
-              /*default_varch=*/"vlen:128,elen:64",
-              /*default_misaligned=*/false,
-              /*default_endianness*/endianness_little,
-              /*default_pmpregions=*/16,
-              /*default_mem_layout=*/{},
-              /*default_hartids=*/std::vector<size_t>(),
-              /*default_real_time_clint=*/false,
-              /*default_trigger_count=*/4);
+    cfg_t cfg;
+    cfg.isa = "RV64IMAFDC_zicntr_zihpm";
+    cfg.priv = "MSU";
 
     m_uart.set_big_endian();
 

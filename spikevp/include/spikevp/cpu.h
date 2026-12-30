@@ -26,7 +26,6 @@ private:
     processor_t *spike_core;
 
     /* simif_t */
-    isa_parser_t isa;
     const cfg_t * const cfg;
     log_file_t log_file;
     std::ostream sout_; // used for socket and terminal interface

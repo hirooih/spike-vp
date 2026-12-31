@@ -48,7 +48,6 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     if (ic) spike_core->get_mmu()->register_memtracer(ic);
     if (dc) spike_core->get_mmu()->register_memtracer(dc);
 
-    spike_core->set_cache_blocksz(cache_blocksz);
     if (enable_log_commits)
       spike_core->enable_log_commits();
 }

@@ -39,6 +39,7 @@ public:
     vcml::property<std::string> dcache_config;
     vcml::property<bool> enable_simple_pc_trace;
     vcml::property<uint64_t> simple_pc_mod;
+    vcml::property<bool> enable_log_commits;
     vcml::property<bool> enable_icache_log;
     vcml::property<bool> enable_dcache_log;
     vcml::property<uint64_t> cache_blocksz;

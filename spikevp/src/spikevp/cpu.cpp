@@ -19,6 +19,7 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     dcache_config("dcache_config", ""),
     enable_simple_pc_trace("enable_simple_pc_trace", false),
     simple_pc_mod("simple_pc_mod", 1),
+    enable_log_commits("enable_log_commits", false),
     enable_icache_log("enable_icache_log", false),
     enable_dcache_log("enable_dcache_log", false),
     cache_blocksz("cache_blocksz", 64),
@@ -52,6 +53,8 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     if (dc) spike_core->get_mmu()->register_memtracer(dc);
 
     spike_core->set_cache_blocksz(cache_blocksz);
+    if (enable_log_commits)
+      spike_core->enable_log_commits();
 }
 
 cpu::~cpu() {

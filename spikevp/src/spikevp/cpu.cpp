@@ -52,7 +52,6 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     if (dc) spike_core->get_mmu()->register_memtracer(dc);
 
     spike_core->set_cache_blocksz(cache_blocksz);
-    spike_core->set_max_cycles(max_cycles);
 }
 
 cpu::~cpu() {
@@ -143,6 +142,10 @@ void cpu::interrupt(size_t irq, bool set) {
 
 void cpu::simulate(size_t cycles) {
     spike_core->step(cycles);
+    if (max_cycles != 0 && insn_count() >= max_cycles) {
+        log_info("Instruction count exceeded max_count: %lu", max_cycles.get());
+        sc_core::sc_stop();
+    }
 }
 
 void cpu::handle_clock_update(vcml::hz_t prev, vcml::hz_t cur) {

@@ -42,6 +42,7 @@ public:
     vcml::property<bool> enable_icache_log;
     vcml::property<bool> enable_dcache_log;
     vcml::property<uint64_t> cache_blocksz;
+    vcml::property<bool> semihosting;
     vcml::property<uint64_t> max_cycles;
 
     // TODO : workaround
@@ -87,6 +88,7 @@ public:
     virtual bool mmio_store(reg_t paddr, size_t len, const uint8_t* bytes) override;
     // Callback for processors to let the simulation know they were reset.
     virtual void proc_reset(unsigned id) override;
+    virtual void sim_exit(int code) override;
 
     virtual const cfg_t &get_cfg() const override;
     virtual const std::map<size_t, processor_t*>& get_harts() const override;

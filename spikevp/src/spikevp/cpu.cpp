@@ -20,6 +20,7 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     enable_icache_log("enable_icache_log", false),
     enable_dcache_log("enable_dcache_log", false),
     cache_blocksz("cache_blocksz", 64),
+    semihosting("semihosting", false),
     max_cycles("max_cycles", 0) {
 
     // TODO
@@ -30,6 +31,7 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     cfg.isa = isa.get().c_str();
     cfg.priv = priv.get().c_str();
     cfg.cache_blocksz = cache_blocksz;
+    cfg.semihosting = semihosting;
 
     spike_core = new processor_t(cfg.isa, cfg.priv, &cfg, this, id, false,
                                  log_file.get(), sout_);
@@ -308,6 +310,11 @@ const std::map<size_t, processor_t*>& cpu::get_harts() const {
 const char* cpu::get_symbol(uint64_t paddr) {
     assert(0);
     return NULL;
+}
+
+void cpu::sim_exit(int code) {
+    log_info("Simulation exiting with code %d", code);
+    sc_core::sc_stop();
 }
 
 } // namespace spikevp

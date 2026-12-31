@@ -9,6 +9,8 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     spike_core(NULL),
     log_file(nullptr),
     sout_(nullptr),
+    isa("isa", "RV64IMAFDC_zicntr_zihpm"),
+    priv("priv", "MSU"),
     reset_vec("reset_vec", SPIKEVP_RESETVEC),
     enable_insn_dmi("enable_insn_dmi", allow_dmi),
     enable_data_dmi("enable_data_dmi", allow_dmi),
@@ -25,8 +27,8 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     // std::ostream sout_(nullptr);
     sout_.rdbuf(std::cerr.rdbuf()); // debug output goes to stderr by default
 
-    cfg.isa = "RV64IMAFDC_zicntr_zihpm";
-    cfg.priv = "MSU";
+    cfg.isa = isa.get().c_str();
+    cfg.priv = priv.get().c_str();
     cfg.cache_blocksz = cache_blocksz;
 
     spike_core = new processor_t(cfg.isa, cfg.priv, &cfg, this, id, false,

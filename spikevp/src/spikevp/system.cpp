@@ -28,16 +28,13 @@ system::system(const sc_core::sc_module_name& nm):
      * TODO : need to be configurable in the future
      */
     cfg_arg_t<size_t> nprocs(1);
-    cfg_t cfg;
-    cfg.isa = "RV64IMAFDC_zicntr_zihpm";
-    cfg.priv = "MSU";
 
     m_uart.set_big_endian();
 
     for (unsigned int cpu_id = 0; cpu_id < nrcpu; cpu_id++) {
         std::stringstream ss;
         ss << "cpu" << cpu_id;
-        m_cpus[cpu_id] = new cpu(ss.str().c_str(), cpu_id, &cfg);
+        m_cpus[cpu_id] = new cpu(ss.str().c_str(), cpu_id);
     }
 
     // Bus mapping

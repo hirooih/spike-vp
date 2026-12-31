@@ -4,11 +4,9 @@
 namespace spikevp {
 
 cpu::cpu(const sc_core::sc_module_name& nm,
-         unsigned int id,
-         const cfg_t *cfg):
+         unsigned int id):
     vcml::processor(nm, "riscv"),
     spike_core(NULL),
-    cfg(cfg),
     log_file(nullptr),
     sout_(nullptr),
     reset_vec("reset_vec", SPIKEVP_RESETVEC),
@@ -27,7 +25,11 @@ cpu::cpu(const sc_core::sc_module_name& nm,
     // std::ostream sout_(nullptr);
     sout_.rdbuf(std::cerr.rdbuf()); // debug output goes to stderr by default
 
-    spike_core = new processor_t(cfg->isa, cfg->priv, cfg, this, id, false,
+    cfg.isa = "RV64IMAFDC_zicntr_zihpm";
+    cfg.priv = "MSU";
+    cfg.cache_blocksz = cache_blocksz;
+
+    spike_core = new processor_t(cfg.isa, cfg.priv, &cfg, this, id, false,
                                  log_file.get(), sout_);
     spike_core->get_state()->pc = reset_vec;
 
@@ -291,7 +293,7 @@ void cpu::proc_reset(unsigned id) {
 }
 
 const cfg_t &cpu::get_cfg() const {
-    return *cfg;
+    return cfg;
 }
 
 const std::map<size_t, processor_t*>& cpu::get_harts() const {

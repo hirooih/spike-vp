@@ -26,7 +26,7 @@ private:
     processor_t *spike_core;
 
     /* simif_t */
-    const cfg_t * const cfg;
+    cfg_t cfg;
     log_file_t log_file;
     std::ostream sout_; // used for socket and terminal interface
     static const size_t INTERLEAVE = 5000;
@@ -47,8 +47,7 @@ public:
     vcml::riscv::clint *m_clint;
 
     cpu(const sc_core::sc_module_name& nm,
-        unsigned int coreid,
-        const cfg_t *cfg);
+        unsigned int coreid);
 
     ~cpu();
 
